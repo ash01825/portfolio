@@ -2,7 +2,7 @@
 
 ![Arsh](/563161128415616640.webp)
 
-third year cs student building and learning things on the internet.
+senior cs student building and learning things on the internet.
 
 this is basically my vault. i dump things i learn, build, think about or randomly obsess over here. somewhere between notes, experiments, unfinished ideas and sleep deprived rabbit holes.
 
@@ -20,7 +20,8 @@ also very into sports, games and fictional characters i probably take too seriou
 
 if you don't want to wander around randomly, start with these:
 
-- [Mini-Gpt](/?file=Mini-Gpt) - me trying to actually understand gpt-style models by building the pieces myself instead of just calling `generate()` and pretending i know what's happening.
+- [OVERLAP](/?file=overlap) - a full-duplex turn-taking engine for voice agents so they stop cutting themselves off on "haan" or "okay", and trim llm memory to only what the caller actually heard.
+- [Hugging Face Transformers](/?file=Hugging-Face-Transformers) - implemented the full sam3 and sam3 litetext training loss inside transformers so the models can actually be fine-tuned end-to-end instead of just running inference.
 
 ## notes i like
 

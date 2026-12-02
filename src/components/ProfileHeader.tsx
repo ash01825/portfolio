@@ -29,7 +29,7 @@ export default function ProfileHeader({ compact = false }: { compact?: boolean }
         </div>
 
         <p className={`${compact ? "text-xs leading-5" : "text-xs md:text-sm leading-relaxed"} text-[var(--color-text-secondary)] max-w-2xl font-medium`}>
-          hi I&apos;m arsh, junior cs grad building around AI/ML systems, distributed systems,
+          hi I&apos;m arsh, senior cs grad building around AI/ML systems, distributed systems,
           and fast developer tools. Currently thinking about inference optimization and
           low-latency systems. <span className="text-[var(--color-text-primary)]">&quot;Delusional until it works&quot;</span>
         </p>

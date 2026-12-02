@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Sidebar from "./Sidebar";
 import RightSidebar from "./RightSidebar";
@@ -14,24 +14,39 @@ import { VaultProvider, useVault } from "../context/VaultContext";
 import { VaultFolder, VaultFile } from "../data/content/types";
 
 function VaultApp() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const fileParam = searchParams.get("file");
-  const activeFileId = fileParam ?? "graph";
+  const [activeFileId, setActiveFileId] = useState<string>(fileParam ?? "graph");
 
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { allFiles } = useVault();
 
+  useEffect(() => {
+    setActiveFileId(fileParam ?? "graph");
+  }, [fileParam]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const param = new URLSearchParams(window.location.search).get("file");
+      setActiveFileId(param ?? "graph");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   const activeFile = allFiles.find((f) => f.id === activeFileId);
 
   const navigate = (id: string) => {
-    if (id === "graph") {
-      router.push("/", { scroll: false });
-    } else {
-      router.push(`/?file=${encodeURIComponent(id)}`, { scroll: false });
-    }
+    const nextId = id || "graph";
+    setActiveFileId(nextId);
     setMobileMenuOpen(false);
+
+    const targetUrl =
+      nextId === "graph" ? "/" : `/?file=${encodeURIComponent(nextId)}`;
+    if (window.location.pathname + window.location.search !== targetUrl) {
+      window.history.pushState(null, "", targetUrl);
+    }
   };
 
   const handleLinkClick = (id: string) => {

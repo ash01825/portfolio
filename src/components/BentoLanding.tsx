@@ -53,7 +53,7 @@ export default function BentoLanding({ onNavigate, content }: BentoLandingProps)
                 arsh tulshyan
               </h1>
               <p className="text-[var(--color-text-secondary)] text-sm md:text-base max-w-sm leading-relaxed">
-                junior cs grad. building distributed systems, inference optimization, and things that scale. delusional until it works.
+                senior cs grad. building distributed systems, inference optimization, and things that scale. delusional until it works.
               </p>
             </div>
             
@@ -75,7 +75,7 @@ export default function BentoLanding({ onNavigate, content }: BentoLandingProps)
           <motion.div
             variants={itemVariants}
             className="md:col-span-1 lg:col-span-2 row-span-1 glass-panel glass-panel-inner rounded-3xl p-6 relative overflow-hidden group cursor-pointer"
-            onClick={() => onNavigate("persona")}
+            onClick={() => onNavigate("P-IMLA")}
           >
             <div className="flex items-start justify-between">
               <div>
@@ -83,7 +83,7 @@ export default function BentoLanding({ onNavigate, content }: BentoLandingProps)
                   Currently Building
                 </div>
                 <h3 className="text-xl font-bold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] transition-colors">
-                  Persona
+                  P-IMLA (JP-IMLA)
                 </h3>
               </div>
               <div className="p-2 bg-[var(--color-accent-primary)]/10 rounded-xl text-[var(--color-accent-primary)]">
@@ -91,7 +91,7 @@ export default function BentoLanding({ onNavigate, content }: BentoLandingProps)
               </div>
             </div>
             <p className="mt-3 text-xs text-[var(--color-text-secondary)] leading-relaxed line-clamp-2">
-              Autonomous AI pipeline constructing multi-modal knowledge graphs of historical figures.
+              Self-contained CPU RL environment for reproducing arXiv:2611.09980 (Bayesian imaging sampler) from scratch with spectral anti-cheat grading.
             </p>
           </motion.div>
 

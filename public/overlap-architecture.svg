@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" width="1600" height="880">
+  <defs>
+    <marker id="arrow-black" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1b18"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c85a32"/>
+    </marker>
+    <style>
+      .title { font-family: Georgia, "Times New Roman", serif; font-size: 36px; font-weight: 600; fill: #1a1917; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 17px; fill: #5e5a52; }
+      .col-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; fill: #767167; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #1c1b18; }
+      .card-title-green { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #184a39; }
+      .card-title-orange { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #a6411e; }
+      .core-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #a6411e; }
+      .sub-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #1c1b18; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; fill: #4a4740; }
+      .arrow-lbl { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #4a4740; }
+      .arrow-lbl-orange { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #b54720; }
+      .legend { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; fill: #5e5a52; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="880" fill="#f6f4ee"/>
+
+  <!-- Header -->
+  <text x="40" y="62" class="title">How OVERLAP sits in a voice agent</text>
+  <text x="40" y="94" class="subtitle">Green boxes are standard external voice services (any provider). Orange is the turn-taking layer.</text>
+
+  <!-- Column Labels -->
+  <text x="40" y="144" class="col-label">1 · WHAT THE CALLER SAYS</text>
+  <text x="480" y="144" class="col-label">2 · OVERLAP DECIDES</text>
+  <text x="1200" y="144" class="col-label">3 · WHAT THE AGENT SAYS</text>
+
+  <!-- COLUMN 1: INPUT -->
+  <!-- Caller's mic -->
+  <rect x="40" y="164" width="340" height="104" rx="14" fill="#fbfaf7" stroke="#c5c0b5" stroke-width="1.8"/>
+  <text x="64" y="206" class="card-title">Caller's mic</text>
+  <text x="64" y="236" class="body">16 kHz audio, 20 ms frames</text>
+
+  <!-- Arrow mic -> VAD -->
+  <line x1="210" y1="268" x2="210" y2="322" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+
+  <!-- Silero VAD + echo gate -->
+  <rect x="40" y="328" width="340" height="122" rx="14" fill="#fbfaf7" stroke="#c5c0b5" stroke-width="1.8"/>
+  <text x="64" y="368" class="card-title">Silero VAD + echo gate</text>
+  <text x="64" y="398" class="body">Is someone actually speaking?</text>
+  <text x="64" y="422" class="body">Ignores agent voice leaking back.</text>
+
+  <!-- Arrow VAD -> STT -->
+  <line x1="210" y1="450" x2="210" y2="508" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+
+  <!-- Streaming STT -->
+  <rect x="40" y="514" width="340" height="124" rx="14" fill="#eaf2ee" stroke="#235c48" stroke-width="2.2"/>
+  <text x="64" y="554" class="card-title-green">Streaming STT</text>
+  <text x="64" y="584" class="body">Speech-to-text partials as the caller</text>
+  <text x="64" y="608" class="body">talks, with language detection</text>
+
+  <!-- Arrow VAD -> overlap.core (sound) -->
+  <path d="M 380 389 L 428 389 L 428 320 L 474 320" fill="none" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+  <text x="403" y="378" class="arrow-lbl" text-anchor="middle">sound</text>
+
+  <!-- Arrow STT -> overlap.core (words) -->
+  <line x1="380" y1="576" x2="474" y2="576" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+  <text x="427" y="564" class="arrow-lbl" text-anchor="middle">words</text>
+
+  <!-- COLUMN 2: OVERLAP CORE -->
+  <rect x="480" y="164" width="640" height="474" rx="18" fill="#fbfaf7" stroke="#c85a32" stroke-width="2.8"/>
+  <text x="510" y="206" class="core-title">overlap.core</text>
+  <text x="510" y="234" class="body">Pure Python. No network calls, no threads, no wall clock.</text>
+
+  <!-- Core sub-box 1: Turn state machine -->
+  <rect x="510" y="258" width="280" height="162" rx="12" fill="#ffffff" stroke="#d9896c" stroke-width="1.6"/>
+  <text x="530" y="294" class="sub-title">Turn state machine</text>
+  <text x="530" y="324" class="body">Listening, speaking, ducked,</text>
+  <text x="530" y="346" class="body">yielded. Timers are plain data,</text>
+  <text x="530" y="368" class="body">so timing bugs replay exactly</text>
+  <text x="530" y="390" class="body">in offline tests.</text>
+
+  <!-- Core sub-box 2: Overlap classifier -->
+  <rect x="810" y="258" width="280" height="162" rx="12" fill="#ffffff" stroke="#d9896c" stroke-width="1.6"/>
+  <text x="830" y="294" class="sub-title">Overlap classifier</text>
+  <text x="830" y="324" class="body">Uses duration, loudness, and</text>
+  <text x="830" y="346" class="body">stop / backchannel lexicons</text>
+  <text x="830" y="368" class="body">("haan", "ruko", "wait"...) across</text>
+  <text x="830" y="390" class="body">10+ languages.</text>
+
+  <!-- Core sub-box 3: Playout ledger -->
+  <rect x="510" y="440" width="280" height="168" rx="12" fill="#ffffff" stroke="#d9896c" stroke-width="1.6"/>
+  <text x="530" y="476" class="sub-title">Playout ledger</text>
+  <text x="530" y="506" class="body">Tracks which words actually</text>
+  <text x="530" y="528" class="body">reached the speaker. On an</text>
+  <text x="530" y="550" class="body">interrupt, trims LLM history</text>
+  <text x="530" y="572" class="body">strictly to heard words.</text>
+
+  <!-- Core sub-box 4: Backchannel predictor -->
+  <rect x="810" y="440" width="280" height="168" rx="12" fill="#ffffff" stroke="#d9896c" stroke-width="1.6"/>
+  <text x="830" y="476" class="sub-title">Backchannel predictor</text>
+  <text x="830" y="506" class="body">Caller talks long, then pauses?</text>
+  <text x="830" y="528" class="body">Plays a pre-cached "haan" or</text>
+  <text x="830" y="550" class="body">"right" clip instantly with</text>
+  <text x="830" y="572" class="body">zero LLM calls.</text>
+
+  <!-- COLUMN 3: OUTPUT -->
+  <!-- Arrow core -> LLM -->
+  <line x1="1120" y1="216" x2="1194" y2="216" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+  <text x="1157" y="204" class="arrow-lbl" text-anchor="middle">history</text>
+
+  <!-- Streaming LLM -->
+  <rect x="1200" y="164" width="360" height="104" rx="14" fill="#eaf2ee" stroke="#235c48" stroke-width="2.2"/>
+  <text x="1224" y="206" class="card-title-green">Streaming LLM</text>
+  <text x="1224" y="236" class="body">Generates the reply, token by token</text>
+
+  <!-- Arrow LLM -> TTS -->
+  <line x1="1380" y1="268" x2="1380" y2="322" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+
+  <!-- Streaming TTS -->
+  <rect x="1200" y="328" width="360" height="122" rx="14" fill="#eaf2ee" stroke="#235c48" stroke-width="2.2"/>
+  <text x="1224" y="368" class="card-title-green">Streaming TTS</text>
+  <text x="1224" y="398" class="body">Text-to-speech splits reply into</text>
+  <text x="1224" y="422" class="body">clauses and streams PCM audio</text>
+
+  <!-- Arrow TTS -> Playout mixer -->
+  <line x1="1380" y1="450" x2="1380" y2="508" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+
+  <!-- Playout mixer -->
+  <rect x="1200" y="514" width="360" height="124" rx="14" fill="#fdf3ee" stroke="#c85a32" stroke-width="2.4"/>
+  <text x="1224" y="554" class="card-title-orange">Playout mixer</text>
+  <text x="1224" y="584" class="body">Sends 20 ms frames to Pipecat,</text>
+  <text x="1224" y="608" class="body">LiveKit, or WS. Ducks to 30% or stops.</text>
+
+  <!-- BOTTOM FEEDBACK ARROWS -->
+  <!-- Mixer -> Core: frames that actually played -->
+  <path d="M 1340 638 L 1340 714 L 645 714 L 645 646" fill="none" stroke="#1c1b18" stroke-width="2.5" marker-end="url(#arrow-black)"/>
+  <text x="770" y="700" class="arrow-lbl" text-anchor="middle">frames that actually played</text>
+
+  <!-- Core -> Mixer: duck to 30%, or flush now -->
+  <path d="M 900 638 L 900 770 L 1465 770 L 1465 646" fill="none" stroke="#c85a32" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+  <text x="1182" y="756" class="arrow-lbl-orange" text-anchor="middle">duck to 30%, or flush now</text>
+
+  <!-- FOOTER LEGEND -->
+  <rect x="40" y="818" width="22" height="22" rx="5" fill="#eaf2ee" stroke="#235c48" stroke-width="2.2"/>
+  <text x="72" y="835" class="legend">External STT / LLM / TTS</text>
+
+  <rect x="285" y="818" width="22" height="22" rx="5" fill="#fdf3ee" stroke="#c85a32" stroke-width="2.2"/>
+  <text x="317" y="835" class="legend">OVERLAP</text>
+
+  <text x="1560" y="835" class="legend" text-anchor="end">Layers: core &lt; ports &lt; runtime &lt; adapters &lt; integrations (enforced by import-linter)</text>
+</svg>
