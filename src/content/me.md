@@ -20,7 +20,6 @@ also very into sports, games and fictional characters i probably take too seriou
 
 if you don't want to wander around randomly, start with these:
 
-- [TableOpen](/?file=TableOpen) - probably the most serious thing i'm building right now. open-source database gui, tauri, rust, react, typed ipc, virtualized grids, the whole "why is every database tool either paid or ugly" spiral.
 - [Mini-Gpt](/?file=Mini-Gpt) - me trying to actually understand gpt-style models by building the pieces myself instead of just calling `generate()` and pretending i know what's happening.
 
 ## notes i like
@@ -35,7 +34,7 @@ some notes are more "public blog" and some are just me thinking out loud. these 
 - [github](https://github.com/ash01825)
 - [twitter](https://x.com/JoyBoy_Ash)
 - [linkedin](https://www.linkedin.com/in/arsh-tulshyan)
-- [resume](https://drive.google.com/file/d/1k483p6tLD7JOALW9jLXuW8CYKrYUynSD/view?usp=share_link)
+- [resume](https://drive.google.com/file/d/18HZrmuoLosazOWuyV6nI-kvuP3cTRmQL/view?usp=sharing)
 
 ## explore
 
